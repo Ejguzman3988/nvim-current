@@ -10,9 +10,10 @@ map("n", "<C-Down>", "<cmd>resize -2<cr>", { desc = "Decrease Window Height" })
 map("n", "<C-Left>", "<cmd>vertical resize -10<cr>", { desc = "Decrease Window Width" })
 map("n", "<C-Right>", "<cmd>vertical resize +10<cr>", { desc = "Increase Window Width" })
 
--- Focus-maximize mode: when enabled, moving to a window maximizes it
--- (<C-h>/<C-l> maximize width, <C-j>/<C-k> maximize height)
+-- Focus-maximize mode: when enabled, moving to a window grows it to 70%
+-- (<C-h>/<C-l> resize width, <C-j>/<C-k> resize height)
 local focus_maximize = false
+local focus_ratio = 0.7
 
 local function nav(dir)
   return function()
@@ -20,7 +21,11 @@ local function nav(dir)
     if not focus_maximize or vim.api.nvim_win_get_config(0).relative ~= "" then
       return
     end
-    vim.cmd((dir == "h" or dir == "l") and "wincmd |" or "wincmd _")
+    if dir == "h" or dir == "l" then
+      vim.api.nvim_win_set_width(0, math.floor(vim.o.columns * focus_ratio))
+    else
+      vim.api.nvim_win_set_height(0, math.floor((vim.o.lines - vim.o.cmdheight) * focus_ratio))
+    end
   end
 end
 
