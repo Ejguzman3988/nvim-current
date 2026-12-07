@@ -7,6 +7,21 @@ return {
       -- The keymaps are valid only for these filetypes
       filetypes = { "markdown", "markdown.mdx" },
 
+      -- Same as the plugin's default toggle keymaps, minus <C-l> ("list")
+      -- and <C-h> ("heading"), so <C-h>/<C-l> keep moving between windows
+      -- (see keymaps.lua).
+      -- This table replaces the defaults, so every key we keep is listed.
+      keymaps = {
+        toggle = {
+          ["<C-q>"] = "quote",
+          ["<Leader><C-l>"] = "list_cycle",
+          ["<C-n>"] = "olist",
+          ["<M-x>"] = "checkbox",
+          ["<Leader><M-x>"] = "checkbox_cycle",
+          ["<Leader><C-h>"] = "heading_toggle",
+        },
+      },
+
       -- The list marks table used in cycle-mode (list_table[1] is used as the default list-mark)
       list_table = { "-", "+", "*", "=" },
       -- Cycle the marks in user-defined table when toggling lists
