@@ -18,6 +18,22 @@ vim.api.nvim_create_autocmd("BufWinEnter", {
   end,
 })
 
+-- Programs in :terminal (e.g. Claude Code) copy with OSC 52, which Neovim
+-- doesn't forward to tmux/Ghostty. Put the text in "+ ourselves.
+vim.api.nvim_create_autocmd("TermRequest", {
+  group = vim.api.nvim_create_augroup("term_osc52", { clear = true }),
+  callback = function(ev)
+    local seq = type(ev.data) == "table" and ev.data.sequence or ev.data
+    local b64 = type(seq) == "string" and seq:match("%]52;[^;]*;([%w+/=]+)")
+    if b64 then
+      local ok, text = pcall(vim.base64.decode, b64)
+      if ok then
+        vim.fn.setreg("+", text)
+      end
+    end
+  end,
+})
+
 -- Get all available colorschemes
 local schemes = vim.fn.getcompletion("", "color")
 
