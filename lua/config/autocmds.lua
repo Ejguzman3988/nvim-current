@@ -7,6 +7,17 @@
 -- Or remove existing autocmds by their group name (which is prefixed with `lazyvim_` for the defaults)
 -- e.g. vim.api.nvim_del_augroup_by_name("lazyvim_wrap_spell")
 --
+-- snacks.nvim hides an image buffer's picture when it leaves its last window
+-- but never un-hides it, so it comes back blank. Re-attach to redraw it.
+vim.api.nvim_create_autocmd("BufWinEnter", {
+  group = vim.api.nvim_create_augroup("image_redraw", { clear = true }),
+  callback = function(e)
+    if vim.bo[e.buf].filetype == "image" then
+      Snacks.image.buf.attach(e.buf)
+    end
+  end,
+})
+
 -- Get all available colorschemes
 local schemes = vim.fn.getcompletion("", "color")
 

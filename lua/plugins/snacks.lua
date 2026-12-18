@@ -18,6 +18,9 @@ return {
   {
     "folke/snacks.nvim",
     opts = {
+      -- Show image files, and images in markdown/html/tsx, inside Neovim
+      -- (Ghostty via tmux passthrough; ImageMagick converts non-PNGs)
+      image = { enabled = true },
       picker = {
         hidden = true, -- for hidden files
         ignored = true, -- for .gitignore files
