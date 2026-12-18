@@ -34,6 +34,19 @@ vim.api.nvim_create_autocmd("TermRequest", {
   end,
 })
 
+-- A swap file left by a Neovim that's gone, with nothing unsaved in it, is
+-- just a leftover (a crash, a killed tmux pane): delete it without asking.
+vim.api.nvim_create_autocmd("SwapExists", {
+  group = vim.api.nvim_create_augroup("stale_swap", { clear = true }),
+  callback = function()
+    local info = vim.fn.swapinfo(vim.v.swapname)
+    local running = info.pid ~= 0 and vim.uv.kill(info.pid, 0) == 0
+    if not running and info.dirty == 0 then
+      vim.v.swapchoice = "d"
+    end
+  end,
+})
+
 -- Get all available colorschemes
 local schemes = vim.fn.getcompletion("", "color")
 
